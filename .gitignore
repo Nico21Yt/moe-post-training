@@ -1,0 +1,61 @@
+# Python/build/test artifacts
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local environments and credentials
+.venv/
+venv/
+env/
+.env
+.env.*
+*.pem
+*.key
+.hf_token
+hf_token
+*_token.txt
+credentials.json
+secrets/
+
+# HPC/runtime outputs and logs
+results/
+logs/
+*.out
+*.err
+slurm-*.out
+*.log
+
+# Model, dataset, and cache material
+checkpoints/
+models/
+datasets/
+data/
+cache/
+caches/
+hf_cache/
+.cache/
+~/.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+*.npz
+*.arrow
+*.tar
+*.zip
+*.jsonl
+
+# Editor/OS files
+.DS_Store
+.vscode/
+.idea/
+*.swp

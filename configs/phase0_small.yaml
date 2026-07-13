@@ -1,0 +1,48 @@
+run:
+  id: olmoe_phase0_v2_small
+  batch_size: 4
+  seeds: [42]
+  deterministic: true
+model:
+  name: allenai/OLMoE-1B-7B-0924
+  revision: 6d84c48581ece794365f2b8e9cfb043c68ade9c5
+  dtype: bfloat16
+  quantization: null
+  device_map: auto
+  attn_implementation: sdpa
+  max_length: 512
+  truncation_sensitivity_max_length: 1024
+  output_router_logits: true
+  use_cache: false
+  cache_dir: /work/hdd/bexq/yxu30/hf/transformers
+data:
+  cache_dir: /work/hdd/bexq/yxu30/hf/datasets
+  calibration_size: 64
+  min_examples_per_subgroup: 20
+  datasets:
+    gsm8k: {revision: 740312add88f781978c0658806c59bc2815b9866}
+    medmcqa: {revision: 91c6572c454088bf71b679ad90aa8dffcd0d5868}
+    arc_challenge: {revision: 210d026faf9955653af8916fad021475a3f00453}
+    mmlu: {revision: c30699e8356da336a370243923dbaf21066bb9fe}
+  reference:
+    name: allenai/OLMoE-mix-0924
+    config: null
+    split: train
+    revision: d1d97379707096eda579649aa7946c9f9f1bccea
+    count: 128
+    seed: 42
+    shuffle_buffer: 10000
+    candidate_windows: 1024
+    min_tokens: 8
+    sampling_policy: pinned_stream_buffer_shuffle_then_hash_min
+routing:
+  num_layers: 16
+  num_experts: 64
+  top_k: 8
+  router_output_semantics: pre_softmax_logits
+  rlc_min_assignments: 20
+  rlc_min_experts: 10
+  soft_rlc_effective_mass_rule: "mass >= 20 / num_experts (0.3125)"
+output:
+  results_dir: results
+  schema_version: phase0.v2

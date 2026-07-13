@@ -1,0 +1,11 @@
+transformers>=4.44,<5
+datasets>=2.20,<5
+accelerate>=0.33
+pandas>=2.0
+pyarrow>=15
+scipy>=1.10
+matplotlib>=3.8
+seaborn>=0.13
+pyyaml>=6
+pytest>=8
+
